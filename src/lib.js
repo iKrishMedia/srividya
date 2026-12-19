@@ -120,9 +120,6 @@ export async function fetchFavorites(email) {
 
 export function watchAuth(cb) { return onAuthStateChanged(auth, cb); }
 
-const isMobileBrowser = () =>
-  typeof navigator !== "undefined" && /iPhone|iPad|iPod|Android|CriOS|FxiOS/i.test(navigator.userAgent);
-
 export async function completeGoogleRedirect() {
   const cred = await getRedirectResult(auth);
   if (!cred?.user) return null;
@@ -136,10 +133,6 @@ export async function completeGoogleRedirect() {
 export async function googleSignIn() {
   const p = new GoogleAuthProvider();
   p.setCustomParameters({ prompt: "select_account" });
-  if (isMobileBrowser()) {
-    await signInWithRedirect(auth, p);
-    return null;
-  }
   try {
     const cred = await signInWithPopup(auth, p);
     if (!cred.user.email?.toLowerCase().endsWith("@gmail.com")) {
