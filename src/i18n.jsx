@@ -107,8 +107,8 @@ const te = {
   sortTitle: "శీర్షిక A–Z",
   sortPages: "పుటలు ↓",
   all: "అన్నీ",
-  cat_shakti: "శక్తి & మహావిద్యా తంత్రాలు",
-  cat_kaula: "కుళ & శ్రీవిద్యా తంత్రాలు",
+  cat_shakti: "శక్తి & మహావిద్యా ప్రాచీన గ్రంథాలు",
+  cat_kaula: "కుళ & శ్రీవిద్యా ప్రాచీన గ్రంథాలు",
   cat_yoga: "యోగ & సాధనా గ్రంథాలు",
   cat_other: "ఇతర గ్రంథాలు",
   catalogError: "గ్రంథాలను లోడ్ చేయలేకపోయాం",
@@ -188,10 +188,10 @@ const te = {
   colStatus: "స్థితి",
   colActions: "చర్యలు",
   role_admin: "నిర్వాహకులు",
-  role_tantric_guru: "తాంత్రిక గురు",
-  role_tantric_sishya: "తాంత్రిక శిష్య",
-  role_tantric_sishya_male: "తాంత్రిక శిష్యుడు",
-  role_tantric_sishya_female: "తాంత్రిక శిష్యురాలు",
+  role_tantric_guru: "ప్రాచీన గురు",
+  role_tantric_sishya: "ప్రాచీన శిష్య",
+  role_tantric_sishya_male: "ప్రాచీన శిష్యుడు",
+  role_tantric_sishya_female: "ప్రాచీన శిష్యురాలు",
   genderLabel: "లింగం",
   genderOptional: "(ఐచ్ఛికం)",
   genderNone: "పేర్కొనలేదు",
@@ -260,7 +260,7 @@ const te = {
   saving: "సేవ్ అవుతోంది…",
   savedAccess: "{u} కోసం ప్రవేశం సేవ్ అయింది",
   changesInstant: "మార్పులు వెంటనే సేవ్ అవుతాయి",
-  matrixSummary: "వరుసలు: {b} గ్రంథాలు · నిలువు వరుసలు: {u} యూజర్లు. నిర్వాహకులు & తాంత్రిక గురువులకు పూర్తి ప్రవేశం ఉంటుంది; ప్రతి తాంత్రిక శిష్యునికి గ్రంథాలను ఎంచుకోండి.",
+  matrixSummary: "వరుసలు: {b} గ్రంథాలు · నిలువు వరుసలు: {u} యూజర్లు. నిర్వాహకులు & ప్రాచీన గురువులకు పూర్తి ప్రవేశం ఉంటుంది; ప్రతి ప్రాచీన శిష్యునికి గ్రంథాలను ఎంచుకోండి.",
   bookUser: "గ్రంథం \\ యూజర్",
   fullAccess: "పూర్తి ప్రవేశం",
   allBtn: "అన్నీ",
@@ -393,8 +393,8 @@ const en = {
   sortTitle: "Title A–Z",
   sortPages: "Pages ↓",
   all: "All",
-  cat_shakti: "Śakti & Mahāvidyā Tantras",
-  cat_kaula: "Kaula & Śrīvidyā Tantras",
+  cat_shakti: "Śakti & Mahāvidyā Ancient Texts",
+  cat_kaula: "Kaula & Śrīvidyā Ancient Texts",
   cat_yoga: "Yoga & Sādhanā Texts",
   cat_other: "Other Books",
   catalogError: "Could not load the catalog",
@@ -472,10 +472,10 @@ const en = {
   colStatus: "Status",
   colActions: "Actions",
   role_admin: "Admin",
-  role_tantric_guru: "Tantric Guru",
-  role_tantric_sishya: "Tantric Sishya",
-  role_tantric_sishya_male: "Tantric Sishya",
-  role_tantric_sishya_female: "Tantric Sishya",
+  role_tantric_guru: "Ancient Guru",
+  role_tantric_sishya: "Ancient Sishya",
+  role_tantric_sishya_male: "Ancient Sishya",
+  role_tantric_sishya_female: "Ancient Sishya",
   genderLabel: "Gender",
   genderOptional: "(optional)",
   genderNone: "Not specified",
@@ -544,7 +544,7 @@ const en = {
   saving: "Saving…",
   savedAccess: "Saved access for {u}",
   changesInstant: "Changes save instantly",
-  matrixSummary: "Rows: {b} books · Columns: {u} users. Admin & Tantric Guru have full access; tick books for each Tantric Sishya.",
+  matrixSummary: "Rows: {b} books · Columns: {u} users. Admin & Ancient Guru have full access; tick books for each Ancient Sishya.",
   bookUser: "Book \\ User",
   fullAccess: "Full access",
   allBtn: "All",
@@ -579,7 +579,7 @@ const en = {
 
 const DICT = { te, en };
 
-/** Role label for display; a Tantric Sishya gets the gendered Telugu form (శిష్యుడు / శిష్యురాలు) when gender is known. */
+/** Role label for display; an Ancient Sishya gets the gendered Telugu form (శిష్యుడు / శిష్యురాలు) when gender is known. */
 export function roleLabel(t, role, gender) {
   if (role === "tantric_sishya" && (gender === "male" || gender === "female")) return t("role_tantric_sishya_" + gender);
   const k = "role_" + role;

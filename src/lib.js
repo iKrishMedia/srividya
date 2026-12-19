@@ -15,12 +15,12 @@ export const db = getFirestore(app);
 setPersistence(auth, browserLocalPersistence).catch(() => {});
 
 export const OWNER_EMAIL = "ikrishmedia@gmail.com";
-/** Books every new Tantric Sishya starts with: 24 = Paraśurāma Kalpasūtra, 01 = A Jewel from my Mother's Crown. */
+/** Books every new Ancient Sishya starts with: 24 = Paraśurāma Kalpasūtra, 01 = A Jewel from my Mother's Crown. */
 export const DEFAULT_SISHYA_BOOKS = ["24", "01"];
 export const ROLES = {
   admin: { te: "నిర్వాహకులు", en: "Admin" },
-  tantric_guru: { te: "తాంత్రిక గురు", en: "Tantric Guru" },
-  tantric_sishya: { te: "తాంత్రిక శిష్య", en: "Tantric Sishya" },
+  tantric_guru: { te: "ప్రాచీన గురు", en: "Ancient Guru" },
+  tantric_sishya: { te: "ప్రాచీన శిష్య", en: "Ancient Sishya" },
 };
 /** Optional gender: "" (not specified) | "male" | "female". */
 export const normGender = (g) => (g === 'male' || g === 'female' ? g : '');
@@ -264,8 +264,8 @@ export const adminSendReset = (email) => sendPasswordResetEmail(auth, email);
 
 // ---- books catalog (Firestore "books"; readable only by signed-in active members) ----
 export const CATEGORIES = {
-  shakti: "శక్తి & మహావిద్యా తంత్రాలు",
-  kaula: "కుళ & శ్రీవిద్యా తంత్రాలు",
+  shakti: "శక్తి & మహావిద్యా ప్రాచీన గ్రంథాలు",
+  kaula: "కుళ & శ్రీవిద్యా ప్రాచీన గ్రంథాలు",
   yoga: "యోగ & సాధనా గ్రంథాలు",
   other: "ఇతర గ్రంథాలు",
 };
