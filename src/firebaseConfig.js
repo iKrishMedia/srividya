@@ -1,14 +1,6 @@
-const host = typeof window !== "undefined" ? window.location.hostname : "";
-const authDomain =
-  ["tantra-transcripts.web.app", "tantra-transcripts.firebaseapp.com",
-   "spiritual-seeker.web.app", "spiritual-seeker.firebaseapp.com",
-   "srividya.web.app", "srividya.firebaseapp.com"].includes(host)
-    ? host
-    : "tantra-transcripts.firebaseapp.com";
-
 export const firebaseConfig = {
   apiKey: "AIzaSyB-QjzzaA0zee5OwQdeeQBodO45SLTWpag",
-  authDomain,
+  authDomain: "tantra-transcripts.firebaseapp.com",
   projectId: "tantra-transcripts",
   storageBucket: "tantra-transcripts.firebasestorage.app",
   messagingSenderId: "464465584872",
