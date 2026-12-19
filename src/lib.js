@@ -19,8 +19,8 @@ export const OWNER_EMAIL = "ikrishmedia@gmail.com";
 export const DEFAULT_SISHYA_BOOKS = ["24", "01"];
 export const ROLES = {
   admin: { te: "నిర్వాహకులు", en: "Admin" },
-  tantric_guru: { te: "ప్రాచీన గురు", en: "Ancient Guru" },
-  tantric_sishya: { te: "ప్రాచీన శిష్య", en: "Ancient Sishya" },
+  tantric_guru: { te: "పురాతన గురు", en: "Ancient Guru" },
+  tantric_sishya: { te: "పురాతన శిష్య", en: "Ancient Sishya" },
 };
 /** Optional gender: "" (not specified) | "male" | "female". */
 export const normGender = (g) => (g === 'male' || g === 'female' ? g : '');
@@ -264,8 +264,8 @@ export const adminSendReset = (email) => sendPasswordResetEmail(auth, email);
 
 // ---- books catalog (Firestore "books"; readable only by signed-in active members) ----
 export const CATEGORIES = {
-  shakti: "శక్తి & మహావిద్యా ప్రాచీన గ్రంథాలు",
-  kaula: "కుళ & శ్రీవిద్యా ప్రాచీన గ్రంథాలు",
+  shakti: "శక్తి & మహావిద్యా పురాతన గ్రంథాలు",
+  kaula: "కుళ & శ్రీవిద్యా పురాతన గ్రంథాలు",
   yoga: "యోగ & సాధనా గ్రంథాలు",
   other: "ఇతర గ్రంథాలు",
 };
