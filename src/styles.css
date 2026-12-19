@@ -920,9 +920,9 @@ body{
 }
 
 /* ================= Śrī Vidyā learner companion refresh ================= */
-.emblem{display:block;flex:0 0 auto}
-.tb-emblem{filter:drop-shadow(0 1px 3px rgba(60,0,8,.35))}
-.brand-emblem{margin:0 auto .35rem;filter:drop-shadow(0 2px 6px rgba(154,91,0,.22))}
+.emblem{display:block;flex:0 0 auto;object-fit:contain}
+.tb-emblem{background:#FFF8DC;padding:3px;border-radius:8px;border:1px solid rgba(251,211,77,.75);box-shadow:0 1px 4px rgba(60,0,8,.35)}
+.brand-emblem{margin:0 auto .45rem;filter:drop-shadow(0 2px 5px rgba(154,20,28,.16))}
 .welcome-box{margin:.2rem 0 1rem;padding:12px 14px;border-radius:14px;text-align:left;
   background:linear-gradient(135deg,#FFF8DC,#FEF0BE);border:1px solid #EAC66E}
 .welcome-title{margin:0 0 .45rem;font-family:var(--serif);font-weight:700;color:var(--maroon);text-align:center;font-size:1.02rem}

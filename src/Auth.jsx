@@ -60,7 +60,7 @@ export default function AuthScreen({ notice }) {
       <LangToggle floating />
       <div className="auth-card">
         <div className="brand">
-          <Emblem size={76} className="brand-emblem" />
+          <Emblem size={96} className="brand-emblem" />
           <h1>{t("siteTitle")}</h1>
           <p className="brand-en">{t("siteSub")}</p>
           <div className="divider"><span>❀</span></div>
