@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Firebase local cache
+.firebase/
+firebase-debug.log
+
+# Environment and secrets
+.env*
+*.pem
+*.key
+*serviceAccount*
+
+# Seed data and private Drive links (never commit)
+scripts/seed-data/
+
+# Logs and OS files
+*.log
+.DS_Store

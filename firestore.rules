@@ -1,0 +1,82 @@
+rules_version = '2';
+// Spiritual Seeker — Firebase Auth (Google for @gmail.com, Email/Password) + user_access profiles.
+// user_access docs are keyed by the user's lowercased email address (their user ID).
+// Roles: admin (manages the site) · tantric_guru (all books) · tantric_sishya (allowedBooks only).
+// Privacy: nobody except an admin can read another user's record or list users.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email is string; }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function isOwner() { return signedIn() && request.auth.token.email == 'ikrishmedia@gmail.com'
+                                && request.auth.token.email_verified == true; }
+    function hasDoc() { return signedIn() && exists(/databases/$(db)/documents/user_access/$(myEmail())); }
+    function myDoc() { return get(/databases/$(db)/documents/user_access/$(myEmail())).data; }
+    function isActiveUser() { return hasDoc() && myDoc().active == true; }
+    function isAdmin() { return isOwner() || (isActiveUser() && myDoc().role == 'admin'); }
+    function isActiveTantricGuru() { return isActiveUser() && myDoc().role == 'tantric_guru'; }
+    function defaultBooks() { return ['24', '01']; }
+
+    function profileOk(d) {
+      return d.firstName is string && d.firstName.size() <= 80
+        && d.lastName is string && d.lastName.size() <= 80
+        && d.mobile is string && d.mobile.size() <= 20
+        && (!('avatarType' in d) || d.avatarType in ['weapon', 'photo'])
+        && (!('avatarValue' in d) || (d.avatarValue is string && d.avatarValue.size() < 120000))
+        && (!('gender' in d) || d.gender in ['', 'male', 'female'])
+        && (!('favorites' in d) || (d.favorites is list && d.favorites.size() <= 500))
+        && (!('emailVerified' in d) || d.emailVerified is bool);
+    }
+    function adminDocOk(d, u) {
+      return d.email == u && d.role in ['admin', 'tantric_guru', 'tantric_sishya'] && d.active is bool
+        && (!('allowedBooks' in d) || (d.allowedBooks is list && d.allowedBooks.size() <= 500))
+        && profileOk(d);
+    }
+
+    match /user_access/{u} {
+      allow get: if isAdmin() || (signedIn() && u == myEmail());
+      allow list: if isAdmin();
+      // self sign-up (email/password or Google): always an active Tantric Sishya with only the 2 default books
+      allow create: if (isAdmin() && adminDocOk(request.resource.data, u))
+        || (signedIn() && u == myEmail()
+            && request.resource.data.email == u
+            && request.resource.data.role == 'tantric_sishya'
+            && request.resource.data.active == true
+            && request.resource.data.allowedBooks is list
+            && request.resource.data.allowedBooks.toSet().hasOnly(defaultBooks())
+            && request.resource.data.authProvider in ['password', 'google']
+            // emailVerified can only mirror Firebase Auth's own email_verified claim (never self-declared)
+            && (!('emailVerified' in request.resource.data)
+                || request.resource.data.emailVerified == (request.auth.token.email_verified == true))
+            && profileOk(request.resource.data));
+      // users may edit only their own safe profile fields (never role / active / allowedBooks / email)
+      allow update: if (isAdmin() && adminDocOk(request.resource.data, u)
+                        && !(u == 'ikrishmedia@gmail.com' && (request.resource.data.role != 'admin' || request.resource.data.active != true)))
+        || (signedIn() && u == myEmail()
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['firstName', 'lastName', 'mobile', 'avatarType', 'avatarValue', 'gender', 'favorites', 'updatedAt', 'lastLoginAt', 'authProvider', 'emailVerified'])
+            // users can never spoof emailVerified: it must equal the token's email_verified claim
+            && (!('emailVerified' in request.resource.data.diff(resource.data).affectedKeys())
+                || request.resource.data.emailVerified == (request.auth.token.email_verified == true))
+            && profileOk(request.resource.data));
+      allow delete: if isAdmin() && u != 'ikrishmedia@gmail.com' && u != myEmail();
+    }
+
+    // Book catalog: admins and gurus read everything; a sishya can fetch only the books granted to them.
+    match /books/{bookId} {
+      allow list: if isAdmin() || isActiveTantricGuru();
+      allow get: if isAdmin() || isActiveTantricGuru()
+        || (isActiveUser() && (
+              ('allowedBooks' in myDoc() && bookId in myDoc().allowedBooks)
+              || (!('allowedBooks' in myDoc()) && resource.data.defaultForSishya == true)));
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Audio tracks (devotional songs + lyrics): every active signed-in user and the owner can read; only the owner writes.
+    match /audio/{audioId} {
+      allow read: if isOwner() || isActiveUser();
+      allow create, update, delete: if isOwner();
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}
