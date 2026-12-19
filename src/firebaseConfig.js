@@ -1,7 +1,8 @@
 const host = typeof window !== "undefined" ? window.location.hostname : "";
 const authDomain =
   ["tantra-transcripts.web.app", "tantra-transcripts.firebaseapp.com",
-   "spiritual-seeker.web.app", "spiritual-seeker.firebaseapp.com"].includes(host)
+   "spiritual-seeker.web.app", "spiritual-seeker.firebaseapp.com",
+   "srividya.web.app", "srividya.firebaseapp.com"].includes(host)
     ? host
     : "tantra-transcripts.firebaseapp.com";
 

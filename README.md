@@ -2,12 +2,12 @@
 
 A Telugu and English web app for a private spiritual community: a library of Telugu translation books (with PDF reading, contents index, favourites and access roles) and a devotional audio player. The interface switches between Telugu (default) and English.
 
-Live site: https://spiritual-seeker.web.app
+Live site: https://srividya.web.app
 
 ## Stack
 
 - **React 18** + **Vite 5** single-page app
-- **Firebase Hosting** (site `spiritual-seeker`)
+- **Firebase Hosting** (site `srividya`)
 - **Cloud Firestore** for member profiles, access roles and the book catalog
 - **Firebase Authentication** (Google sign-in and email/password)
 - Runs on the free Firebase **Spark** plan
@@ -25,7 +25,7 @@ npm run preview  # preview the production build
 
 ```bash
 npm run build
-firebase deploy --only hosting:spiritual-seeker --project tantra-transcripts
+firebase deploy --only hosting:srividya --project tantra-transcripts
 ```
 
 ## Data and privacy
