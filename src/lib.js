@@ -265,9 +265,9 @@ export const adminSendReset = (email) => sendPasswordResetEmail(auth, email);
 // ---- books catalog (Firestore "books"; readable only by signed-in active members) ----
 export const CATEGORIES = {
   shakti: "శక్తి & మహావిద్యా పురాతన గ్రంథాలు",
-  kaula: "కుళ & శ్రీవిద్యా పురాతన గ్రంథాలు",
-  yoga: "యోగ & సాధనా గ్రంథాలు",
-  other: "ఇతర గ్రంథాలు",
+  kaula: "శ్రీవిద్య & పురాతన గ్రంథాలు",
+  yoga: "యోగ, ఉపాసన & సాధనా మార్గదర్శకాలు",
+  other: "మంత్ర & ఇతర గ్రంథాలు",
 };
 /**
  * Loads the books this person may open. Admins and Gurus list the whole collection;

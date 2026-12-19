@@ -512,6 +512,17 @@ export default function Catalog({ reloadKey, profile }) {
         <h2>{t("library")}</h2>
         <p className="stats"><b>{list.length}</b> {t("statBooks")} · <b>{totalPages.toLocaleString("en-US")}</b> {t("statPages")} · {Object.keys(CATEGORIES).length} {t("statCats")}</p>
       </section>
+      <section className="study-path" aria-label={t("studyPath")}>
+        <p className="study-note"><b>{t("studyPath")}</b> · {t("studyNote")}</p>
+        <div className="study-chips">
+          {[["kaula", "pathStart", "🪷"], ["yoga", "pathPuja", "🪔"], ["all", "pathAll", "📚"]].filter(([k]) => k === "all" || counts[k]).map(([k, key, ico]) => (
+            <button key={k} type="button" className={"study-chip" + (cat === k ? " on" : "")} aria-pressed={cat === k}
+              onClick={() => { setCat(k); if (k === "all") { setQ(""); setFavOnly(false); } }}>
+              <span aria-hidden="true">{ico}</span> {t(key)}
+            </button>
+          ))}
+        </div>
+      </section>
       <div className="toolbar">
         <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)}
           placeholder={t("searchPh")} aria-label={t("searchPh")} />

@@ -8,6 +8,7 @@ import { useLang, LangToggle } from "./i18n.jsx";
 import { startAutoUpdate, BUILD_TIME } from "./versionCheck.js";
 import { VerifyEmailScreen } from "./EmailVerify.jsx";
 import AudioTab, { SectionTabs, useRoute } from "./Audio.jsx";
+import Emblem from "./Emblem.jsx";
 
 export default function App() {
   const { t } = useLang();
@@ -49,7 +50,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <div className="tb-brand"><span className="om-sm">ॐ</span><div><b>{t("siteTitle")}</b><small>{t("siteSub")}</small></div></div>
+        <div className="tb-brand"><Emblem size={38} className="tb-emblem" /><div><b>{t("siteTitle")}</b><small>{t("siteSub")}</small></div></div>
         <div className="tb-right">
           <LangToggle />
           {admin && state.phase === "in" && <button className="btn btn-gold" onClick={() => setModal("admin")}>⚙ <span className="hide-sm">{t("admin")}</span></button>}

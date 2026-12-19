@@ -1,6 +1,6 @@
 # Spiritual Seeker · ఆధ్యాత్మిక సాధకుడు
 
-A Telugu and English web app for a private spiritual community: a library of Telugu translation books (with PDF reading, contents index, favourites and access roles) and a devotional audio player. The interface switches between Telugu (default) and English.
+A calm study companion for Śrī Vidyā learners, in Telugu and English: a library of Telugu translations of ancient scriptures (with PDF reading, a structured contents index, favourites and access roles), plus devotional audio with lyrics and a repeat loop for daily practice. The interface switches between Telugu (default) and English.
 
 Live site: https://srividya.web.app
 

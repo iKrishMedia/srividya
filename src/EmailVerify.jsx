@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { resendVerificationEmail, refreshEmailVerification, signOut } from "./lib.js";
 import { useLang, LangToggle } from "./i18n.jsx";
+import Emblem from "./Emblem.jsx";
 
 const COOLDOWN_S = 60;
 
@@ -59,7 +60,7 @@ export function VerifyEmailScreen({ email, onVerified }) {
       <LangToggle floating />
       <div className="auth-card verify-card">
         <div className="brand">
-          <div className="om">ॐ</div>
+          <Emblem size={64} className="brand-emblem" />
           <h1>{t("verifyGateTitle")}</h1>
           <div className="divider"><span>❀</span></div>
         </div>

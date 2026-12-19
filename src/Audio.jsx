@@ -248,6 +248,7 @@ export default function AudioTab() {
       <div className="audio-hero">
         <h2><span aria-hidden="true">🎶</span> {t("audioHeading")}</h2>
         <p>{t("audioSub")}</p>
+        <p className="audio-guide">{t("audioGuide")}</p>
       </div>
       {tracks === null ? (
         <p className="audio-status" role="status"><span className="om spin-inline">ॐ</span> {t("audioLoading")}</p>

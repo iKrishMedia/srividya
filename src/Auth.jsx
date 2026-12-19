@@ -3,6 +3,7 @@ import { emailSignIn, registerWithEmail, googleSignIn, resetPassword, friendlyEr
 import { AvatarPicker } from "./weapons.jsx";
 import { useLang, LangToggle, GenderSelect } from "./i18n.jsx";
 import { PasswordInput } from "./PasswordInput.jsx";
+import Emblem from "./Emblem.jsx";
 import { BUILD_TIME } from "./versionCheck.js";
 
 function GoogleBtn({ onError, busy, setBusy }) {
@@ -59,11 +60,19 @@ export default function AuthScreen({ notice }) {
       <LangToggle floating />
       <div className="auth-card">
         <div className="brand">
-          <div className="om">ॐ</div>
+          <Emblem size={76} className="brand-emblem" />
           <h1>{t("siteTitle")}</h1>
           <p className="brand-en">{t("siteSub")}</p>
           <div className="divider"><span>❀</span></div>
           <p className="brand-sub">{t("brandSub")}</p>
+          <div className="welcome-box">
+            <p className="welcome-title">{t("welcomeTitle")}</p>
+            <ul className="welcome-list">
+              <li><span aria-hidden="true">📖</span><span>{t("hl1")}</span></li>
+              <li><span aria-hidden="true">🗂️</span><span>{t("hl2")}</span></li>
+              <li><span aria-hidden="true">🎶</span><span>{t("hl3")}</span></li>
+            </ul>
+          </div>
         </div>
         {notice && <div className="notice">{notice}</div>}
         <div className="tabs" role="tablist">

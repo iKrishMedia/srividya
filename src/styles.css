@@ -918,3 +918,37 @@ body{
 .track-loop:active {
   transform: scale(0.94);
 }
+
+/* ================= Śrī Vidyā learner companion refresh ================= */
+.emblem{display:block;flex:0 0 auto}
+.tb-emblem{filter:drop-shadow(0 1px 3px rgba(60,0,8,.35))}
+.brand-emblem{margin:0 auto .35rem;filter:drop-shadow(0 2px 6px rgba(154,91,0,.22))}
+.welcome-box{margin:.2rem 0 1rem;padding:12px 14px;border-radius:14px;text-align:left;
+  background:linear-gradient(135deg,#FFF8DC,#FEF0BE);border:1px solid #EAC66E}
+.welcome-title{margin:0 0 .45rem;font-family:var(--serif);font-weight:700;color:var(--maroon);text-align:center;font-size:1.02rem}
+.welcome-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.welcome-list li{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;line-height:1.45;color:var(--ink)}
+.welcome-list li>span:first-child{flex:0 0 auto;font-size:1rem;line-height:1.4}
+.study-path{margin:10px 0 8px;padding:12px 14px;border-radius:14px;
+  background:linear-gradient(135deg,#FFF8DC,#FEF3C7 60%,#FFE8B0);border:1px solid var(--line);box-shadow:var(--shadow)}
+.study-note{margin:0 0 .55rem;color:var(--muted);font-size:.9rem;line-height:1.5}
+.study-note b{color:var(--maroon);font-family:var(--serif)}
+.study-chips{display:flex;flex-wrap:wrap;gap:8px}
+.study-chip{display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.4rem .9rem;border-radius:999px;
+  border:1.5px solid #D9A93A;background:#FFFDF5;color:var(--maroon);font-weight:600;font-size:.9rem;cursor:pointer;transition:background .15s,border-color .15s}
+.study-chip:hover{background:#FFF1C2}
+.study-chip.on{background:linear-gradient(180deg,#B51624,#8E0E1A);border-color:#8E0E1A;color:#FFF8EA;box-shadow:0 2px 8px rgba(142,14,26,.28)}
+.audio-guide{margin:.55rem auto 0!important;max-width:620px;padding:.45rem .8rem;border-radius:999px;
+  background:rgba(255,253,245,.75);border:1px dashed #D9A93A;color:var(--maroon2)!important;font-size:.88rem!important;line-height:1.45}
+@media (max-width:600px){
+  .study-path{padding:10px 10px;margin:8px 0 6px}
+  .study-note{font-size:.84rem}
+  .study-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .study-chip{flex:none;white-space:nowrap;font-size:.86rem}
+  .welcome-box{padding:10px 12px}
+  .welcome-list li{font-size:.86rem}
+  .audio-guide{border-radius:12px}
+}
+@media (max-width:380px){ .tb-emblem{width:30px;height:30px} }
+/* Telugu subtitle: no wide Latin-style letter spacing */
+html[lang="te"] .brand-en, html[lang="te"] .tb-brand small{letter-spacing:.02em;text-transform:none}
