@@ -26,8 +26,8 @@ const te = {
   lyrics: "సాహిత్యం",
   lyricsNone: "సాహిత్యం అందుబాటులో లేదు.",
   tracksCount: "{n} పాటలు",
-  siteTitle: "ఆధ్యాత్మిక సాధకుడు",
-  siteSub: "శ్రీవిద్యా సాధన · అధ్యయన సహచరి",
+  siteTitle: "శ్రీవిద్య",
+  siteSub: "సాధనా · అధ్యయన సహచరి",
   brandSub: "శ్రీవిద్యా సాధకులకు పురాతన గ్రంథాలు, ఉపాసనా మార్గదర్శకాలు & భక్తి గీతాలు",
   welcomeTitle: "శ్రీవిద్యా అభ్యాసకులకు స్వాగతం",
   hl1: "పురాతన గ్రంథాల పుటల వారీ తెలుగు అనువాదాలు",
@@ -39,7 +39,7 @@ const te = {
   pathAll: "అన్ని పురాతన గ్రంథాలు",
   studyNote: "మీ అధ్యయనానికి ఒక ప్రశాంతమైన తోడు — విభాగాన్ని ఎంచుకోండి లేదా వెతకండి, ప్రతి గ్రంథంలోని విషయసూచికతో అధ్యాయాల వారీగా చదవండి.",
   audioGuide: "భక్తి స్మరణ — ప్రశాంతంగా వినండి, సాహిత్యం చదవండి; సాధన కోసం 🔁 మళ్లీ మళ్లీ ప్లే బటన్‌ను వాడండి.",
-  footer: "ఆధ్యాత్మిక సాధకుడు · ఆంతరంగిక సంగ్రహం",
+  footer: "శ్రీవిద్య · ఆంతరంగిక సంగ్రహం",
   authFoot: "ॐ ఐం హ్రీం శ్రీం · ఆంతరంగిక సంగ్రహం — దయచేసి పంచుకోవద్దు",
   langLabel: "భాష",
   admin: "నిర్వహణ",
@@ -325,8 +325,8 @@ const en = {
   lyrics: "Lyrics",
   lyricsNone: "Lyrics not available.",
   tracksCount: "{n} songs",
-  siteTitle: "Spiritual Seeker",
-  siteSub: "Śrī Vidyā Study Companion",
+  siteTitle: "Śrī Vidyā",
+  siteSub: "Study & Sādhanā Companion",
   brandSub: "A calm study companion for Śrī Vidyā learners — ancient scriptures in Telugu, sadhana guides & devotional audio",
   welcomeTitle: "Welcome, Śrī Vidyā learner",
   hl1: "Page-by-page Telugu translations of ancient scriptures",
@@ -338,7 +338,7 @@ const en = {
   pathAll: "All Ancient Texts",
   studyNote: "A calm companion for your study — choose a section or search, then read chapter by chapter with each book's contents index.",
   audioGuide: "Daily Smarana — listen calmly and follow the lyrics; use the 🔁 loop toggle to repeat a song for practice.",
-  footer: "Spiritual Seeker · Private collection for our close community",
+  footer: "Śrī Vidyā · Private collection for our close community",
   authFoot: "ॐ Aiṁ Hrīṁ Śrīṁ · Private collection — please do not share",
   langLabel: "Language",
   admin: "Admin",
@@ -646,7 +646,7 @@ export function LangProvider({ children }) {
   useEffect(() => {
     current = lang;
     document.documentElement.lang = lang;
-    document.title = lang === "en" ? "Spiritual Seeker" : "ఆధ్యాత్మిక సాధకుడు";
+    document.title = lang === "en" ? "Śrī Vidyā" : "శ్రీవిద్య";
   }, [lang]);
   useEffect(() => {
     const h = (e) => { if (e.key === KEY) { const v = readLang(); current = v; setLangState(v); } };

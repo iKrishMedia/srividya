@@ -1,4 +1,4 @@
-# Spiritual Seeker · ఆధ్యాత్మిక సాధకుడు
+# Śrī Vidyā · శ్రీవిద్య
 
 A calm study companion for Śrī Vidyā learners, in Telugu and English: a library of Telugu translations of ancient scriptures (with PDF reading, a structured contents index, favourites and access roles), plus devotional audio with lyrics and a repeat loop for daily practice. The interface switches between Telugu (default) and English.
 

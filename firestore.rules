@@ -1,5 +1,5 @@
 rules_version = '2';
-// Spiritual Seeker — Firebase Auth (Google for @gmail.com, Email/Password) + user_access profiles.
+// Śrī Vidyā — Firebase Auth (Google for @gmail.com, Email/Password) + user_access profiles.
 // user_access docs are keyed by the user's lowercased email address (their user ID).
 // Roles: admin (manages the site) · tantric_guru (all books) · tantric_sishya (allowedBooks only).
 // Privacy: nobody except an admin can read another user's record or list users.
