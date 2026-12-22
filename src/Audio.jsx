@@ -9,7 +9,9 @@ const ROUTE_EVENT = "tantra:route";
 
 export function routeFromPath(pathname) {
   const p = (pathname || "/").replace(/\/+$/, "") || "/";
-  return p === "/audio" ? "audio" : "books";
+  if (p === "/audio") return "audio";
+  if (p === "/articles" || p.startsWith("/articles/")) return "articles";
+  return "books";
 }
 
 export function navigate(path, { replace = false } = {}) {
@@ -49,11 +51,19 @@ const NoteIcon = ({ size = 20 }) => (
   </svg>
 );
 
-export function SectionTabs({ route }) {
+const ArticleIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+    <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h9.5L19 6v13.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+    <path d="M8.5 9h7M8.5 13h7M8.5 17h4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+export function SectionTabs({ route, showArticles = false }) {
   const { t } = useLang();
   const tabs = [
     { id: "books", path: "/books", label: t("navBooks"), icon: <BookIcon /> },
     { id: "audio", path: "/audio", label: t("navAudio"), icon: <NoteIcon /> },
+    ...(showArticles ? [{ id: "articles", path: "/articles", label: t("navArticles"), icon: <ArticleIcon /> }] : []),
   ];
   return (
     <nav className="section-tabs" aria-label={t("navLabel")}>

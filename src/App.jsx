@@ -3,11 +3,12 @@ import AuthScreen from "./Auth.jsx";
 import Catalog from "./Catalog.jsx";
 import { ProfileModal, AdminModal } from "./Modals.jsx";
 import { Avatar } from "./weapons.jsx";
-import { watchAuth, completeGoogleRedirect, loadProfile, signOut, friendlyError, isOwner, OWNER_EMAIL } from "./lib.js";
+import { watchAuth, completeGoogleRedirect, loadProfile, signOut, friendlyError, isOwner, OWNER_EMAIL, hasFullAccess } from "./lib.js";
 import { useLang, LangToggle } from "./i18n.jsx";
 import { startAutoUpdate, BUILD_TIME } from "./versionCheck.js";
 import { VerifyEmailScreen } from "./EmailVerify.jsx";
-import AudioTab, { SectionTabs, useRoute } from "./Audio.jsx";
+import AudioTab, { SectionTabs, useRoute, navigate } from "./Audio.jsx";
+import ArticlesTab from "./Articles.jsx";
 import Emblem from "./Emblem.jsx";
 
 export default function App() {
@@ -19,6 +20,14 @@ export default function App() {
   const route = useRoute();
 
   useEffect(() => startAutoUpdate(), []);
+
+  // Strictly guard Guru-only routes: redirect Sishya away from /articles before rendering or fetching
+  useEffect(() => {
+    if (state.phase === "in" && route === "articles") {
+      const full = hasFullAccess(state.profile?.role) || isOwner(state.user);
+      if (!full) navigate("/books", { replace: true });
+    }
+  }, [state.phase, state.profile?.role, state.user, route]);
 
   useEffect(() => {
     completeGoogleRedirect().catch((e) => setNotice(friendlyError(e)));
@@ -38,6 +47,7 @@ export default function App() {
   if (state.phase === "out") return <AuthScreen notice={notice} />;
   const { profile, user, google } = state;
   const admin = profile.role === "admin" || isOwner(user);
+  const fullAccess = hasFullAccess(profile.role) || admin;
   // Firebase User keeps email/providerData as prototype getters, so never spread it; track verification in its own flag
   // owner account stays accessible even if it were ever a password sign-in
   const ownerAcct = (user.email || "").toLowerCase() === OWNER_EMAIL;
@@ -58,10 +68,10 @@ export default function App() {
           <button className="btn btn-ghost-light" onClick={() => signOut()} title={t("signOut")}>⎋ <span className="hide-sm">{t("signOut")}</span></button>
         </div>
       </header>
-      {state.phase !== "disabled" && <SectionTabs route={route} />}
+      {state.phase !== "disabled" && <SectionTabs route={route} showArticles={fullAccess} />}
       {state.phase === "disabled" ? (
         <div className="disabled-box"><h2>{t("disabledTitle")}</h2><p>{t("disabledText")}</p></div>
-      ) : route === "audio" ? <AudioTab /> : <Catalog reloadKey={booksKey} profile={profile} />}
+      ) : route === "audio" ? <AudioTab /> : (route === "articles" && fullAccess) ? <ArticlesTab profile={profile} /> : <Catalog reloadKey={booksKey} profile={profile} />}
       <footer className="site-foot">ॐ · {t("footer")}{BUILD_TIME ? <span className="build-ts"> · Updated {BUILD_TIME}</span> : null}</footer>
       {modal === "profile" && <ProfileModal profile={profile} isPassword={!google} emailVerified={google || !!user.emailVerified || !!state.emailVerified} onClose={() => setModal(null)}
         onVerified={() => setState((s) => (s.user ? { ...s, emailVerified: true, profile: { ...s.profile, emailVerified: true } } : s))}

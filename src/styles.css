@@ -952,3 +952,80 @@ body{
 @media (max-width:380px){ .tb-emblem{width:30px;height:30px} }
 /* Telugu subtitle: no wide Latin-style letter spacing */
 html[lang="te"] .brand-en, html[lang="te"] .tb-brand small{letter-spacing:.02em;text-transform:none}
+
+
+/* === Research Articles Tab (Guru-Only) === */
+.articles-wrap{max-width:980px;margin:0 auto;padding:1.25rem 1rem 3rem}
+.articles-hero{background:linear-gradient(135deg,#FFFDF3 0%,#FEF3C7 60%,#FDE68A 100%);border:1.5px solid var(--line);border-radius:16px;padding:1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.articles-hero h1{margin:.45rem 0 .35rem;font-family:var(--serif);color:var(--maroon2);font-size:clamp(1.35rem,2.8vw,1.85rem)}
+.articles-hero p{margin:0;color:var(--muted)}
+.articles-list{display:grid;gap:1rem}
+.article-card{background:#FFFDF7;border:1.5px solid var(--line);border-radius:14px;padding:1.25rem 1.35rem;cursor:pointer;box-shadow:var(--shadow);transition:transform .14s,box-shadow .2s,border-color .2s}
+.article-card:hover{transform:translateY(-2px);box-shadow:var(--shadow2);border-color:var(--gold)}
+.article-card h2{margin:.5rem 0 .35rem;font-family:var(--serif);color:var(--maroon2);font-size:1.28rem;line-height:1.4}
+.article-card-sub{margin:0 0 .5rem;color:var(--muted);font-size:.94rem;font-weight:500}
+.article-card-sum{margin:0 0 .85rem;color:var(--ink);font-size:.96rem;line-height:1.65}
+.article-card-foot{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.65rem}
+.article-read-cta{color:var(--maroon);font-weight:700}
+
+.article-toolbar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:.85rem}
+.article-sheet{background:#FFFDF8;border:1.5px solid var(--line);border-radius:18px;padding:clamp(1.15rem,3vw,2.25rem);box-shadow:var(--shadow)}
+.article-head{border-bottom:2px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.35rem}
+.article-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .75rem;margin-bottom:.75rem;font-size:.86rem;color:var(--muted)}
+.guru-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.24rem .7rem;border-radius:999px;background:linear-gradient(180deg,var(--kumkum),var(--maroon2));color:#FEF08A;font-weight:700;font-size:.8rem;letter-spacing:.01em;box-shadow:0 1px 4px rgba(110,10,20,.25)}
+.article-cat{display:inline-flex;align-items:center;padding:.22rem .65rem;border-radius:999px;background:#FEF3C7;border:1px solid #DDA936;color:var(--maroon2);font-weight:600;font-size:.8rem}
+.article-date,.article-time{color:var(--muted)}
+.article-title{margin:.25rem 0 .55rem;font-family:var(--serif);color:var(--maroon2);font-size:clamp(1.4rem,3vw,2rem);line-height:1.38}
+.article-subtitle{margin:0 0 1rem;color:var(--muted);font-size:1.02rem;line-height:1.55;font-weight:500}
+.article-summary{background:linear-gradient(180deg,#FFFBEB,#FEF3C7);border-left:4px solid var(--kumkum);border-radius:10px;padding:.9rem 1.05rem;color:var(--ink);font-size:.98rem;line-height:1.72}
+
+.article-toc{background:#FFFBEB;border:1px solid var(--line);border-radius:12px;padding:.95rem 1.15rem;margin-bottom:1.65rem}
+.article-toc-title{font-weight:700;color:var(--maroon2);font-size:.92rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem}
+.article-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.35rem}
+.article-toc a{color:var(--maroon);text-decoration:none;font-size:.94rem;line-height:1.45}
+.article-toc a:hover{text-decoration:underline;color:var(--maroon2)}
+
+.article-sec{margin-bottom:2rem;scroll-margin-top:1.25rem}
+.article-sec h2{font-family:var(--serif);color:var(--maroon2);font-size:clamp(1.16rem,2.3vw,1.42rem);line-height:1.42;border-bottom:1.5px solid #F3D47A;padding-bottom:.4rem;margin:0 0 .9rem}
+.article-para{margin:0 0 .9rem;color:var(--ink);font-size:1.02rem;line-height:1.82}
+.article-bullets{margin:.5rem 0 1rem;padding-left:1.3rem;display:grid;gap:.55rem;color:var(--ink);font-size:.98rem;line-height:1.75}
+.article-bullets li::marker{color:var(--kumkum)}
+
+/* Sacred Blue Sanskrit Śloka Quote Blocks (matching Telugu book style) */
+.shloka-box{margin:1.1rem 0 1.25rem;padding:1rem 1.15rem;background:linear-gradient(180deg,#F8FAFF 0%,#EFF6FF 100%);border:1px solid #BFDBFE;border-left:4px solid #1D4ED8;border-radius:12px;box-shadow:0 1px 4px rgba(29,78,216,.07)}
+.shloka-sanskrit{font-family:var(--serif);color:#1E3A8A;font-size:1.06rem;font-weight:600;line-height:1.85;white-space:pre-line;margin-bottom:.65rem}
+.shloka-meaning{color:var(--ink);font-size:.97rem;line-height:1.75;padding-top:.55rem;border-top:1px dashed #BFDBFE}
+.shloka-lbl{font-weight:700;color:var(--maroon2)}
+.shloka-cite{margin-top:.55rem;font-size:.85rem;font-weight:600;color:var(--turmeric-deep);text-align:right}
+
+/* Responsive Comparative Reference Table */
+.article-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1.5px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 5px rgba(110,10,20,.06)}
+.article-table{width:100%;border-collapse:collapse;min-width:700px;font-size:.92rem;line-height:1.6}
+.article-table thead th{background:linear-gradient(180deg,var(--maroon),var(--maroon2));color:#FEF08A;text-align:left;padding:.72rem .8rem;font-weight:700;border-right:1px solid rgba(254,240,138,.2)}
+.article-table tbody td{padding:.7rem .8rem;border-top:1px solid #F3DF9E;border-right:1px solid #F8EBC0;vertical-align:top;color:var(--ink)}
+.article-table tbody tr:nth-child(even){background:#FFFDF2}
+.article-table tbody td.col-makara{font-weight:700;color:var(--maroon2);background:#FEF9E1;min-width:130px}
+
+/* Bibliography */
+.bib-list{display:grid;gap:.7rem}
+.bib-item{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem .9rem;background:#FFFDF3;border:1px solid #EBD07E;border-radius:10px}
+.bib-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:.2rem .55rem;border-radius:8px;background:var(--maroon);color:#FEF08A;font-weight:700;font-size:.82rem;white-space:nowrap}
+.bib-title{font-weight:700;color:var(--maroon2);font-size:.97rem;margin-bottom:.2rem}
+.bib-cite{color:var(--muted);font-size:.9rem;line-height:1.55}
+
+@media (max-width:640px){
+  .articles-wrap{padding:.85rem .65rem 2.25rem}
+  .article-sheet{padding:1rem .9rem;border-radius:14px}
+  .shloka-box{padding:.85rem .9rem}
+  .shloka-cite{text-align:left}
+  .bib-item{flex-direction:column;gap:.4rem}
+}
+@media print{
+  .topbar,.section-tabs,.site-foot,.no-print{display:none!important}
+  body{background:#fff!important}
+  .articles-wrap{max-width:100%;padding:0}
+  .article-sheet{border:none;box-shadow:none;padding:0}
+  .shloka-box{break-inside:avoid}
+  .article-table-wrap{overflow:visible;border:1px solid #ccc}
+  .article-table{min-width:0;font-size:10pt}
+}

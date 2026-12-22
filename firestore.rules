@@ -77,6 +77,16 @@ service cloud.firestore {
       allow create, update, delete: if isOwner();
     }
 
+// Research articles: Guru-only articles are readable strictly by admins and active Gurus;
+    // any future member-wide articles (audience == 'all') are readable by all active users.
+    match /articles/{articleId} {
+      allow list: if isAdmin() || isActiveTantricGuru()
+                  || (isActiveUser() && resource.data.audience == 'all');
+      allow get: if isAdmin() || isActiveTantricGuru()
+                 || (isActiveUser() && resource.data.audience == 'all');
+      allow write: if isAdmin();
+    }
+
     match /{document=**} { allow read, write: if false; }
   }
 }
